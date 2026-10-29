@@ -14,7 +14,8 @@
 
 Este proyecto pretende diseñar, desarrollar e implementar una versión del clásico juego de memoria "Simón Dice" como un sistema embebido. Como objetivo principal, el sistema deberá gestionar de manera concurrente la generación aleatoria de secuencias lumínicas y sonoras, la lectura de entradas de usuario (pulsadores), la realimentación audiovisual y la gestión de puntajes y niveles de dificultad progresivos.
 
-Además, el sistema incluirá una memoria EEPROM externa que almacene datos del usuario, como el historial de puntajes por partida y el puntaje récord.
+**Objetivos secundarios:**
+* Agregar EEPROM para usarla como memoria externa que almacene datos del usuario (como un historial de puntajes por partida y un puntaje récord).
 
 ---
 
@@ -136,31 +137,16 @@ En la Tabla 1 se presenta la matriz comparativa de los tres casos planteados (B�
 
 A pesar de que en la matriz ponderada el Caso Básico obtuvo una puntuación más elevada debido a su menor costo y simplicidad de implementación, elegimos implementar el **Caso Avanzado** por la excelente experiencia que brinda al usuario gracias a una interfaz interactiva estilo "arcade" y una pantalla LCD para que el usuario se pueda manejar mejor con una interfaz visual. Además, exige una gestión de software más completa y profesional.
 
-A diferencia del ejemplo de referencia del "Simón Dice" que se brinda en las consignas del trabajo (https://github.com/tomas-condo/tdse-tf_2-02--/blob/97dc80b53a57eb331f7388a82d46ccadcac6fbcb/readme_requisitos_y_Casos.md), decidimos agregar un sensor analógico de joystick en vez de un sensor de luz LDR que ajuste el brillo de los LEDs, y un pulsador extra que ayude en la navegación de la interfaz del usuario.
-
-En la Tabla 2 se presentan las principales diferencias de diseño entre la solución de referencia y el proyecto propuesto, tomadas de sus respectivas tablas de requisitos. Esta comparación es preliminar y se completará, con el análisis del diseño e implementación de hardware y software, en la memoria final.
-
-| Aspecto | Solución de referencia | Proyecto propuesto |
-| :--- | :--- | :--- |
-| Sensor analógico | Sensor de luz LDR leído por el ADC. | Joystick analógico leído por el ADC. |
-| Brillo de los LEDs | Se ajusta automáticamente con PWM según la luz ambiente. | Sin ajuste de brillo. |
-| Navegación del menú | Exclusivamente con los cuatro botones del juego. | Joystick en movimiento horizontal y un pulsador dedicado de confirmación. |
-| Parámetros de dificultad | La dificultad puede afectar la velocidad y agregar más colores. | La dificultad solo modifica la velocidad de reproducción. |
-| Pantallas del LCD | Bienvenida, selección de dificultad, puntaje durante el juego y despedida. | Bienvenida, menú principal con dificultad y marcas previas, y nivel actual durante el juego. |
-| Audio | Tono por color, melodía al superar un nivel, secuencia de error y sonidos de menú. | Tono por color, tono grave de error y tonos cortos en el menú. No incluye melodía al superar un nivel. |
-| Datos en EEPROM | Puntaje máximo y, opcionalmente, configuración de dificultad u otros parámetros. | Puntaje récord y últimos puntajes. |
-| Modo de espera | No contemplado. | Atenuación del LCD tras 30 segundos sin interacción. |
-
-<p align="center"><em>Tabla 2: Comparación entre la solución de referencia y el proyecto propuesto</em></p>
+A diferencia del ejemplo de referencia del "Simón Dice" que se brinda en las consignas del trabajo, decidimos agregar un sensor analógico de joystick en vez de un sensor de luz LDR que ajuste el brillo de los LEDs, y un pulsador extra que ayude en la navegación de la interfaz del usuario.
 
 ---
 
 ### 1.5. Diagrama en bloques del sistema
 
-En la Figura 1 se presenta el diagrama en bloques del sistema. El microcontrolador STM32 NUCLEO-F103RB es el bloque central: recibe las entradas de los cuatro pulsadores de juego, del pulsador de selección y del joystick analógico, y gobierna las salidas, que son los cuatro LEDs, el buzzer y la pantalla LCD 16x2. La pantalla LCD se utiliza como menú de navegación y para mostrar el estado de la partida, mientras que los LEDs y el buzzer trabajan en conjunto para reproducir las secuencias de luces y tonos propias del juego "Simón Dice". Además, el sistema incluye una memoria EEPROM externa, conectada al microcontrolador, que almacena la información de las partidas anteriores, como el historial de puntajes y el puntaje récord.
+A continuación, presentamos el diagrama en bloques del sistema:
 
 <p align="center">
-  <img src="https://github.com/tomaslotierzo/tdse-tf-_2026-2doC_01A-06/blob/main/Diagrama_en_Bloques.png" alt="Diagrama en bloques del sistema" width="500">
+  <img src="Diagrama_en_Bloques.png" alt="Diagrama en bloques del sistema" width="500">
   <br>
   <em>Figura 1: Diagrama en bloques del sistema</em>
 </p>
