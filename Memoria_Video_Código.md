@@ -685,7 +685,13 @@ Se aplicaron los contenidos de la materia mediante la programación del juego "S
 
 ---
 
-# Capítulo 6: Bibliografía y referencias
+## Capítulo 6: Uso de herramientas de inteligencia artificial
+
+En este trabajo se utilizo herramientas de inteligencia artificial (IA) para la generación y correciones del codigo. Se uso para el funcionamiento del buzzer, comunicación en I2C para la memoria EEPROM, y correciones en algunos aspectos del sistema. Se evaluó el codigo en cada etapa previamente antes de implementarse al proyecto.
+
+---
+
+# Capítulo 7: Bibliografía y referencias
 
 [1] STMicroelectronics, "STM32F103x8": https://www.alldatasheet.com/html-pdf/201586/STMICROELECTRONICS/STM32F103X8/1948/1/STM32F103X8.html
 
