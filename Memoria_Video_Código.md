@@ -227,7 +227,6 @@ Tabla 3.1: Asignación de pines
 | PB5 | D4 | Entrada con *pull-down* | Pulsador rojo |
 | PB4 | D5 | Entrada con *pull-down* | Pulsador amarillo |
 | PB6 | D10 | Entrada con *pull-down* | Pulsador azul |
-| PB0 | A3 | Entrada con *pull-down* | Pulsador de selección |
 | PB10 | D6 | Salida | LED verde |
 | PA8 | D7 | Salida | LED rojo |
 | PA9 | D8 | Salida | LED amarillo |
