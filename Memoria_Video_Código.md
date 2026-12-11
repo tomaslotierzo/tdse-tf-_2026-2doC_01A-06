@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="imagenes/logo-fiuba.png" alt="Logo FIUBA" width="50%">
+  <img src="imagenes/logo-fiuba.png" alt="Logo FIUBA" width="100%">
 </p>
 
 # Juego interactivo "Simón Dice"
