@@ -482,12 +482,12 @@ Tabla 4.1: Ensayos de hardware
 
 | Ensayo | Procedimiento | Resultado esperado | Resultado obtenido | Estado |
 | :--- | :--- | :--- | :--- | :---: |
-| LED | Encendido individual. | Encendido del color correcto. | Realizado. | |
-| Pulsadores | Lectura del nivel lógico. | Nivel bajo al presionar. | Realizado. | |
-| *Joystick* | Lectura en el centro y en los extremos. | Valores diferenciables. | Realizado. | |
-| *Buzzer* | Generación de cada tono. | Frecuencia correcta. | Realizado. | |
-| LCD | Escritura de texto. | Texto legible. | Realizado. | |
-| EEPROM | Escritura, apagado y lectura. | Conservación del dato. | Parcial: el dato solo se conserva mientras el equipo está encendido. | |
+| LED | Encendido individual. | Encendido del color correcto. | Realizado. | 🟢 |
+| Pulsadores | Lectura del nivel lógico. | Nivel bajo al presionar. | Realizado. | 🟢 |
+| *Joystick* | Lectura en el centro y en los extremos. | Valores diferenciables. | Realizado. | 🟢 |
+| *Buzzer* | Generación de cada tono. | Frecuencia correcta. | Realizado. | 🟢 |
+| LCD | Escritura de texto. | Texto legible. | Realizado. | 🟢 |
+| EEPROM | Escritura, apagado y lectura. | Conservación del dato. | Parcial: el dato solo se conserva mientras el equipo está encendido. | 🟡 |
 
 `[COMPLETAR: fotografías del prototipo funcional]`
 
