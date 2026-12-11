@@ -158,29 +158,42 @@ Tabla 2.5: Caso de uso 3, cierre de partida y registro de récord
 ### 2.3.1 Placa NUCLEO-F103RB
 
 La placa se basa en un microcontrolador STM32F103RBT6 (ARM Cortex-M3), con 128 KB de memoria Flash y 20 KB de RAM. El reloj del sistema se configuró en 64 MHz.
-`[COMPLETAR: fotografía`
+
+<p align="center">
+  <img src="imagenes/NUCLEO-L053R8.JPG" alt="NUCLEO-L053R8" width="50%">
+</p>
 
 ### 2.3.2 Pantalla LCD 16x2
 
 Se utilizó una pantalla LCD alfanumérica de dos líneas de 16 caracteres, conectada en forma paralela y alimentada con 5 V.
-`[COMPLETAR: fotografía`
+
+<p align="center">
+  <img src="imagenes/LCD.jpg" alt="LCD" width="50%">
+</p>
 
 ### 2.3.3 Memoria EEPROM 24C02
 
 La 24C02 es una memoria no volátil de 2 kbit (256 bytes) con interfaz I2C.
-`[COMPLETAR: fotografía`
+
+<p align="center">
+  <img src="imagenes/EEPROM.png" alt="EEPROM" width="50%">
+</p>
 
 ### 2.3.4 *buzzer* pasivo
 
 Buzzer pasivo genérico que genera los sonidos del juego. Se utilizó un amplificador Nmos para aumentar el volumen del mismo.
 
-`[COMPLETAR: fotografía`
+<p align="center">
+  <img src="imagenes/BUZZER.jpg" alt="BUZZER" width="50%">
+</p>
 
 ### 2.3.5 LED de juego
 
 Los cuatro LED, que se muestran en la figura 2.1, forman el patrón que el jugador debe reconocer y reproducir.
 
-`[COMPLETAR: fotografía`
+<p align="center">
+  <img src="imagenes/LED.jpg" alt="LED" width="50%">
+</p>
 
 Figura 2.1: LED de juego.
 
@@ -188,7 +201,12 @@ Figura 2.1: LED de juego.
 
 La figura 2.2 muestra los pulsadores y el *joystick*. Cada pulsador representa uno de los colores que se deben reproducir en el juego. El *joystick* se utilizó para navegar por el menú, como desafío del trabajo y porque resulta la opción de navegación más natural para el jugador.
 
-`[COMPLETAR: fotografía del joystick y los pulsadores]`
+<p align="center">
+  <img src="imagenes/JOYSTICK.jpg" alt="JOYSTCICK" width="50%">
+</p>
+<p align="center">
+  <img src="imagenes/PULSADOR.jpg" alt="PULSADOR" width="50%">
+</p>
 
 Figura 2.2: Pulsadores y *joystick*.
 
@@ -227,7 +245,6 @@ Tabla 3.1: Asignación de pines
 | PB5 | D4 | Entrada con *pull-down* | Pulsador rojo |
 | PB4 | D5 | Entrada con *pull-down* | Pulsador amarillo |
 | PB6 | D10 | Entrada con *pull-down* | Pulsador azul |
-| PB0 | A3 | Entrada con *pull-down* | Pulsador de selección |
 | PB10 | D6 | Salida | LED verde |
 | PA8 | D7 | Salida | LED rojo |
 | PA9 | D8 | Salida | LED amarillo |
@@ -606,16 +623,14 @@ Los tiempos se obtuvieron con la vista Live Expressions. La tabla 4.7 los resume
 
 Tabla 4.7: Tiempos de ejecución por tarea
 
-<!-- Consultar a Tomás. -->
-
 | Tarea | Nombre | BCET (µs) | WCET (µs) | C/T (T = 1000 µs) |
 | :---: | :--- | :---: | :---: | :---: |
-| 0 | `[COMPLETAR]` | 15 | 15 | 0,015 |
-| 1 | `[COMPLETAR]` | 3 | 3 | 0,003 |
-| 2 | `[COMPLETAR]` | 2 | 78 | 0,078 |
-| 3 | `[COMPLETAR]` | 4 | 99 | 0,099 |
-| 4 | `[COMPLETAR]` | 7 | 7 | 0,007 |
-| 5 | `[COMPLETAR]` | 2 | 2 | 0,002 |
+| 0 | task_sensor_update | 15 | 15 | 0,015 |
+| 1 | task_joystick_update | 3 | 3 | 0,003 |
+| 2 | task_display_update | 2 | 78 | 0,078 |
+| 3 | task_system_update | 4 | 99 | 0,099 |
+| 4 | task_actuator_update | 7 | 7 | 0,007 |
+| 5 | task_buzzer_update | 2 | 2 | 0,002 |
 | Total | | | 204 | 0,204 |
 
 <p align="center"><img src="imagenes/wcet_1.jpeg" width="500"></p>
@@ -632,13 +647,33 @@ El factor de uso se calculó según la ecuación (4.1), donde C es el peor tiemp
 
 $$U = \sum_{i=1}^{n} \frac{C_i}{T_i} \qquad (4.1)$$
 
-El resultado preliminar fue U = 204 µs / 1000 µs = 20,4 %.
+El resultado preliminar fue U = 204 µs / 1000 µs = 0.204, significa que el uso maximo de CPU es de 20.4% para ejecutar las tareas del sistema, y permanece libre el porcentaje restante. Por lo tanto, cumple con el margen U < 1.
 
 ### 4.5.4 Consumo
 
+A partir de las mediciones obtenidas, se verificó que la incorporación del modo Sleep en el lazo principal redujo el consumo de corriente del microcontrolador en la línea de 3,3 V de 30,1 mA a 14,8 mA. Mientras que en la línea de 5 V, el consumo descendió de 37,5 mA a 22,5 mA.
+
+Tabla 4.8: Medidas del consumo de la placa
+
+| Condición de Alimentación | Modo de Trabajo | Consumo Medido (mA) | Observaciones |
+| :--- | :--- | :--- | :--- |
+| 3.3V | Normal (Sin bajo consumo) | 30.1 | Sistema activo, todos los periféricos encendidos evaluando condiciones. |
+| 3.3V | Sleep (Bajo consumo) | 14.8 | CPU en Sleep, interrupciones habilitadas. Esperando Wake-Up. |
+| 5V | Normal (Sin bajo consumo) | 37.5 | Sistema activo, alimentado desde pin de 5V. |
+| 5V | Sleep (Bajo consumo) | 22.5 | CPU en Sleep, alimentado desde pin de 5V. |
 
 
-Figura 4.6: Medición durante el nivel 1.
+<p align="center"><img src="imagenes/Modo NORMAL 3.3V.jpeg" width="500"></p>
+Figura 4.6: Medición de corriente en JP6 (Modo NORMAL)
+
+<p align="center"><img src="imagenes/Modo SLEEP 3.3V.jpeg" width="500"></p>
+Figura 4.7: Medición de corriente en JP6 (Modo SLEEP)
+
+<p align="center"><img src="imagenes/Modo NORMAL 5V.jpeg" width="500"></p>
+Figura 4.8: Medición de corriente en JP5 (Modo NORMAL)
+
+<p align="center"><img src="imagenes/Modo SLEEP 5V.jpeg" width="500"></p>
+Figura 4.9: Medición de corriente en JP5 (Modo SLEEP)
 
 ## 4.6 Documentación del desarrollo
 
@@ -667,7 +702,13 @@ Se aplicaron los contenidos de la materia mediante la programación del juego "S
 
 ---
 
-# Capítulo 6: Bibliografía y referencias
+## Capítulo 6: Uso de herramientas de inteligencia artificial
+
+En este trabajo se utilizo herramientas de inteligencia artificial (IA) para la generación y correciones del codigo. Se uso para el funcionamiento del buzzer, comunicación en I2C para la memoria EEPROM, y correciones en algunos aspectos del sistema. Se evaluó el codigo en cada etapa previamente antes de implementarse al proyecto.
+
+---
+
+# Capítulo 7: Bibliografía y referencias
 
 [1] STMicroelectronics, "STM32F103x8": https://www.alldatasheet.com/html-pdf/201586/STMICROELECTRONICS/STM32F103X8/1948/1/STM32F103X8.html
 

@@ -6,4 +6,4 @@
 |  01  |       README.md          |  13/05/26  | Semana 08 |
 |  02  |       Propuesta.md       |  29/10/26  | Semana 11 |
 |  03  |   Informe_de_Avance.md   |  11/11/26  | Semana 14 |
-|  04  | Memoria_Video_Código.md  |            | Semana 17 |
+|  04  | Memoria_Video_Código.md  |  11/12/26  | Semana 17 |
