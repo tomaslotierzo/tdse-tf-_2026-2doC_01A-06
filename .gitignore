@@ -1,0 +1,13 @@
+# Archivos de compilación STM32
+**/Debug/
+**/Release/
+
+# Archivos temporales
+*.o
+*.d
+*.su
+*.cyclo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
