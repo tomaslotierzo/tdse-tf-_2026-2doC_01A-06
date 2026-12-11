@@ -160,7 +160,7 @@ Tabla 2.5: Caso de uso 3, cierre de partida y registro de récord
 La placa se basa en un microcontrolador STM32F103RBT6 (ARM Cortex-M3), con 128 KB de memoria Flash y 20 KB de RAM. El reloj del sistema se configuró en 64 MHz.
 
 <p align="center">
-  <img src="imagenes/NUCLEO-L053R8.JPG" alt="NUCLEO-L053R8" width="100%">
+  <img src="imagenes/NUCLEO-L053R8.JPG" alt="NUCLEO-L053R8" width="50%">
 </p>
 
 ### 2.3.2 Pantalla LCD 16x2
@@ -168,7 +168,7 @@ La placa se basa en un microcontrolador STM32F103RBT6 (ARM Cortex-M3), con 128 K
 Se utilizó una pantalla LCD alfanumérica de dos líneas de 16 caracteres, conectada en forma paralela y alimentada con 5 V.
 
 <p align="center">
-  <img src="imagenes/LCD.jpg" alt="LCD" width="100%">
+  <img src="imagenes/LCD.jpg" alt="LCD" width="50%">
 </p>
 
 ### 2.3.3 Memoria EEPROM 24C02
@@ -176,7 +176,7 @@ Se utilizó una pantalla LCD alfanumérica de dos líneas de 16 caracteres, cone
 La 24C02 es una memoria no volátil de 2 kbit (256 bytes) con interfaz I2C.
 
 <p align="center">
-  <img src="imagenes/EEPROM.png" alt="EEPROM" width="100%">
+  <img src="imagenes/EEPROM.png" alt="EEPROM" width="50%">
 </p>
 
 ### 2.3.4 *buzzer* pasivo
@@ -184,7 +184,7 @@ La 24C02 es una memoria no volátil de 2 kbit (256 bytes) con interfaz I2C.
 Buzzer pasivo genérico que genera los sonidos del juego. Se utilizó un amplificador Nmos para aumentar el volumen del mismo.
 
 <p align="center">
-  <img src="imagenes/BUZZER.jpg" alt="BUZZER" width="100%">
+  <img src="imagenes/BUZZER.jpg" alt="BUZZER" width="50%">
 </p>
 
 ### 2.3.5 LED de juego
@@ -192,7 +192,7 @@ Buzzer pasivo genérico que genera los sonidos del juego. Se utilizó un amplifi
 Los cuatro LED, que se muestran en la figura 2.1, forman el patrón que el jugador debe reconocer y reproducir.
 
 <p align="center">
-  <img src="imagenes/LED.jpg" alt="LED" width="100%">
+  <img src="imagenes/LED.jpg" alt="LED" width="50%">
 </p>
 
 Figura 2.1: LED de juego.
@@ -202,10 +202,10 @@ Figura 2.1: LED de juego.
 La figura 2.2 muestra los pulsadores y el *joystick*. Cada pulsador representa uno de los colores que se deben reproducir en el juego. El *joystick* se utilizó para navegar por el menú, como desafío del trabajo y porque resulta la opción de navegación más natural para el jugador.
 
 <p align="center">
-  <img src="imagenes/JOYSTICK.jpg" alt="JOYSTCICK" width="100%">
+  <img src="imagenes/JOYSTICK.jpg" alt="JOYSTCICK" width="50%">
 </p>
 <p align="center">
-  <img src="imagenes/PULSADOR.jpg" alt="PULSADOR" width="100%">
+  <img src="imagenes/PULSADOR.jpg" alt="PULSADOR" width="50%">
 </p>
 
 Figura 2.2: Pulsadores y *joystick*.
