@@ -634,6 +634,20 @@ El resultado preliminar fue U = 204 µs / 1000 µs = 0.204, significa que el uso
 
 ### 4.5.4 Consumo
 
+A partir de las mediciones obtenidas, se verificó que la incorporación del modo Sleep en el lazo principal redujo el consumo de corriente del microcontrolador en la línea de 3,3 V de 30,1 mA a 14,8 mA. Mientras que en la línea de 5 V, el consumo descendió de 37,5 mA a 22,5 mA.
+
+Tabla 4.8: Medidas del consumo de la placa
+
+| Condición de Alimentación | Modo de Trabajo | Consumo Medido (mA) | Observaciones |
+| :--- | :--- | :--- | :--- |
+| 3.3V | Normal (Sin bajo consumo) | 30.1 | Sistema activo, todos los periféricos encendidos evaluando condiciones. |
+| 3.3V | Sleep (Bajo consumo) | 14.8 | CPU en Sleep, interrupciones habilitadas. Esperando Wake-Up. |
+| 5V | Normal (Sin bajo consumo) | 37.5 | Sistema activo, alimentado desde pin de 5V. |
+| 5V | Sleep (Bajo consumo) | 22.5 | CPU en Sleep, alimentado desde pin de 5V. |
+
+
+
+[A COMPLETAR: Pegar capturas del osciloscopio o fotos del miliamperímetro acá]
 Figura 4.6: Medición durante el nivel 1.
 
 ## 4.6 Documentación del desarrollo
