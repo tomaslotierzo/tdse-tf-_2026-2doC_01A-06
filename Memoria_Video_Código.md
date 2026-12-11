@@ -606,16 +606,14 @@ Los tiempos se obtuvieron con la vista Live Expressions. La tabla 4.7 los resume
 
 Tabla 4.7: Tiempos de ejecución por tarea
 
-<!-- Consultar a Tomás. -->
-
 | Tarea | Nombre | BCET (µs) | WCET (µs) | C/T (T = 1000 µs) |
 | :---: | :--- | :---: | :---: | :---: |
-| 0 | `[COMPLETAR]` | 15 | 15 | 0,015 |
-| 1 | `[COMPLETAR]` | 3 | 3 | 0,003 |
-| 2 | `[COMPLETAR]` | 2 | 78 | 0,078 |
-| 3 | `[COMPLETAR]` | 4 | 99 | 0,099 |
-| 4 | `[COMPLETAR]` | 7 | 7 | 0,007 |
-| 5 | `[COMPLETAR]` | 2 | 2 | 0,002 |
+| 0 | task_sensor_update | 15 | 15 | 0,015 |
+| 1 | task_joystick_update | 3 | 3 | 0,003 |
+| 2 | task_display_update | 2 | 78 | 0,078 |
+| 3 | task_system_update | 4 | 99 | 0,099 |
+| 4 | task_actuator_update | 7 | 7 | 0,007 |
+| 5 | task_buzzer_update | 2 | 2 | 0,002 |
 | Total | | | 204 | 0,204 |
 
 <p align="center"><img src="imagenes/wcet_1.jpeg" width="500"></p>
@@ -632,11 +630,9 @@ El factor de uso se calculó según la ecuación (4.1), donde C es el peor tiemp
 
 $$U = \sum_{i=1}^{n} \frac{C_i}{T_i} \qquad (4.1)$$
 
-El resultado preliminar fue U = 204 µs / 1000 µs = 20,4 %.
+El resultado preliminar fue U = 204 µs / 1000 µs = 0.204, significa que el uso maximo de CPU es de 20.4% para ejecutar las tareas del sistema, y permanece libre el porcentaje restante. Por lo tanto, cumple con el margen U < 1.
 
 ### 4.5.4 Consumo
-
-
 
 Figura 4.6: Medición durante el nivel 1.
 
