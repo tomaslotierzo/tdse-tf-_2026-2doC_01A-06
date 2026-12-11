@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo-fiuba.png" alt="Logo FIUBA" width="50%">
+  <img src="imagenes/logo-fiuba.png" alt="Logo FIUBA" width="50%">
 </p>
 
 # Juego interactivo "Simón Dice"
@@ -247,7 +247,7 @@ El esquema eléctrico se presentará en la figura 3.2.
 
 La figura 3.3 muestra el prototipo en *protoboard* utilizado en las primeras pruebas.
 
-<p align="center"><img src="imagenes/prototipo.jpeg" width="350"></p>
+<p align="center"><img src="imagenes/prototipo.jpeg" width="1000"></p>
 
 Figura 3.3: Prototipo inicial en *protoboard* con la placa NUCLEO-F103RB, el teclado matricial, el *joystick* y la pantalla LCD.
 
