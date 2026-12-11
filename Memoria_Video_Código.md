@@ -646,9 +646,17 @@ Tabla 4.8: Medidas del consumo de la placa
 | 5V | Sleep (Bajo consumo) | 22.5 | CPU en Sleep, alimentado desde pin de 5V. |
 
 
+<p align="center"><img src="imagenes/Modo NORMAL 3.3V.jpeg" width="500"></p>
+Figura 4.6: Medición de corriente en JP6 (Modo NORMAL)
 
-[A COMPLETAR: Pegar capturas del osciloscopio o fotos del miliamperímetro acá]
-Figura 4.6: Medición durante el nivel 1.
+<p align="center"><img src="imagenes/Modo SLEEP 3.3V.jpeg" width="500"></p>
+Figura 4.7: Medición de corriente en JP6 (Modo SLEEP)
+
+<p align="center"><img src="imagenes/Modo NORMAL 5V.jpeg" width="500"></p>
+Figura 4.8: Medición de corriente en JP5 (Modo NORMAL)
+
+<p align="center"><img src="imagenes/Modo SLEEP 5V.jpeg" width="500"></p>
+Figura 4.9: Medición de corriente en JP5 (Modo SLEEP)
 
 ## 4.6 Documentación del desarrollo
 
